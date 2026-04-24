@@ -1,0 +1,61 @@
+@Url = http://localhost:5000/api
+
+### 1. Ein neues Kanban Board erstellen
+# Dies ist nötig, damit wir eine BoardId für die Todos haben
+POST {{Url}}/board/
+Content-Type: application/json
+
+{
+  "name": "Entwicklungs-Board 2026"
+}
+
+###
+
+### 2. Ein Todo mit Subtodos für Board ID 1 erstellen
+POST {{Url}}/todo/
+Content-Type: application/json
+
+{
+  "title": "Backend Refactoring",
+  "description": "Die Architektur auf Repository Pattern umstellen.",
+  "dueDate": "2026-06-15T09:00:00Z",
+  "priority": "Urgent",
+  "category": "Development",
+  "boardId": 1,
+  "subtodos": [
+    {
+      "title": "Interfaces definieren",
+      "isComplete": true
+    },
+    {
+      "title": "Dependency Injection konfigurieren",
+      "isComplete": false
+    },
+    {
+      "title": "Unit Tests schreiben",
+      "isComplete": false
+    }
+  ]
+}
+
+###
+
+### 3. Ein einfaches Todo für Board ID 1 erstellen
+POST {{Url}}/todo/
+Content-Type: application/json
+
+{
+  "title": "Daily Standup vorbereiten",
+  "description": "Notizen für das morgige Meeting machen.",
+  "dueDate": "2026-04-24T08:00:00Z",
+  "priority": "Medium",
+  "category": "Meeting",
+  "boardId": 1,
+  "subtodos": []
+}
+
+###
+
+### 4. Alle Todos abrufen
+GET {{Url}}/todo/
+Accept: application/json
