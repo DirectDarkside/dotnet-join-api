@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Join.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4282c9ae4bcc8a93871ec6ed30bc35deb3499c7d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Join.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Join.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

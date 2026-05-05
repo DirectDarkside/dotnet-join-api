@@ -116,6 +116,9 @@ namespace Join.Api.Migrations
                     b.Property<Guid?>("AssigneeId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uuid");
+
                     b.Property<int>("BoardId")
                         .HasColumnType("integer");
 
@@ -147,6 +150,8 @@ namespace Join.Api.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AssigneeId");
+
+                    b.HasIndex("AuthorId");
 
                     b.HasIndex("BoardId");
 
@@ -182,8 +187,14 @@ namespace Join.Api.Migrations
             modelBuilder.Entity("Join.Api.Models.Todo", b =>
                 {
                     b.HasOne("Join.Api.Models.Avatar", "Assignee")
-                        .WithMany("Todos")
+                        .WithMany("AssignedTodos")
                         .HasForeignKey("AssigneeId");
+
+                    b.HasOne("Join.Api.Models.Avatar", "Author")
+                        .WithMany("AuthoredTodos")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Join.Api.Models.KanbanBoard", "Board")
                         .WithMany("Todos")
@@ -193,12 +204,16 @@ namespace Join.Api.Migrations
 
                     b.Navigation("Assignee");
 
+                    b.Navigation("Author");
+
                     b.Navigation("Board");
                 });
 
             modelBuilder.Entity("Join.Api.Models.Avatar", b =>
                 {
-                    b.Navigation("Todos");
+                    b.Navigation("AssignedTodos");
+
+                    b.Navigation("AuthoredTodos");
                 });
 
             modelBuilder.Entity("Join.Api.Models.KanbanBoard", b =>

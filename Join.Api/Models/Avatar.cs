@@ -17,5 +17,6 @@ public class Avatar
     public string? Phone { get; set; } = string.Empty;
     
     public List<KanbanBoard> KanbanBoards = [];
-    public List<Todo> Todos = [];
+    public List<Todo> AuthoredTodos = [];
+    public List<Todo> AssignedTodos = [];
 }

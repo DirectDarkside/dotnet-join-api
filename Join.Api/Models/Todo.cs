@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 
 namespace Join.Api.Models;
@@ -20,13 +21,18 @@ public class Todo
     public int BoardId { get; set; }
  
     // Todo: herausfinden, wie ich das lösen kann
-    // public Guid AuthorId { get; set; }
-    // public Avatar Author { get; set; } = null!;
+    public Guid AuthorId { get; set; }
+
+    // [ForeignKey(nameof(AuthorId))]
+    public Avatar Author { get; set; } = null!;
     
     public Guid? AssigneeId { get; set; }
+    
+    // [ForeignKey(nameof(AssigneeId))]
     public Avatar? Assignee { get; set; }
     
     [JsonIgnore]
     public KanbanBoard? Board { get; set; }
-
+    
+    
 }
